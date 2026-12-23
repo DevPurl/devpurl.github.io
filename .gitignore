@@ -1,0 +1,22 @@
+# Local planning & private client notes (never push)
+PLAN.md
+plan.md
+*.plan.md
+CLIENT.md
+NOTES.md
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Temporary & OS clutter
+_tmp_render/
+*_full_merge*.txt
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
