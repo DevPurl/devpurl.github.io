@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DevPurl Studio v15.0 - app.js (Launch-Ready Polish + Mobile UX Engine)
+   DevPurl Studio v16.0 - app.js (Launch-Ready Polish + Mobile UX Engine)
    Exact #plans Navigation | Mobile Nav Drawer | Scroll-Spy & Progress Bar
    Back-to-Top | Modal Focus Restore | Dual Theme | Pure ASCII EN|SIN | CSP
    ========================================================================== */
@@ -11,7 +11,7 @@
     email: 'devpurl.labs@gmail.com',
     defaultLang: 'en',
     defaultTheme: 'dark',
-    storageKeys: { lang: 'dp_lang_v15', theme: 'dp_theme_v15' },
+    storageKeys: { lang: 'dp_lang_v16', theme: 'dp_theme_v16' },
     waMessages: {
       en: {
         'general': 'Hi DevPurl! I viewed your studio portfolio and would like to request a free phone preview for my business.',
@@ -460,6 +460,8 @@
     archLayer: 'edge',
     flowStep: '4',
     industry: 'food',
+    mobilePlan: 'order',
+    mobileCmpCol: '2',
     qty: {},
     brdView: 'bedroom',
     mapPin: 'residence',
@@ -626,6 +628,28 @@
     if (dom.indBtn)   { dom.indBtn.textContent   = isSi ? d.siBtn : d.enBtn; }
     dom.indTabs.forEach(function (btn) {
       btn.setAttribute('aria-selected', btn.getAttribute('data-industry') === key ? 'true' : 'false');
+    });
+  }
+
+  /* 6B. MOBILE PLAN & COMPARISON ZERO-SCROLL SWITCHERS */
+  function selectMobilePlan(planKey, syncCompare) {
+    const mapCol = { quick: '1', order: '2', custom: '3' };
+    if (!hasKey(mapCol, planKey)) { return; }
+    state.mobilePlan = planKey;
+    if (dom.pricingGrid) { dom.pricingGrid.setAttribute('data-active-plan', planKey); }
+    dom.mobilePlanTabs.forEach(function (btn) {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-plan-tab') === planKey ? 'true' : 'false');
+    });
+    if (syncCompare) { selectMobileCmpCol(mapCol[planKey]); }
+  }
+
+  function selectMobileCmpCol(colKey) {
+    const k = String(colKey);
+    if (k !== '1' && k !== '2' && k !== '3') { return; }
+    state.mobileCmpCol = k;
+    if (dom.compareTable) { dom.compareTable.setAttribute('data-active-col', k); }
+    dom.mobileCmpTabs.forEach(function (btn) {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-cmp-col') === k ? 'true' : 'false');
     });
   }
 
@@ -819,6 +843,7 @@
     if (dom.panelBoarding) { dom.panelBoarding.hidden = caseKey !== 'boarding'; }
     if (dom.panelEngine)   { dom.panelEngine.hidden   = caseKey !== 'engine'; }
     dom.caseModal.hidden = false;
+    if (dom.caseBody) { dom.caseBody.scrollTop = 0; }
     document.body.classList.add('modal-locked');
     if (dom.closeCaseBtn) { dom.closeCaseBtn.focus(); }
   }
@@ -1054,7 +1079,12 @@
     dom.profileModal   = document.getElementById('profile-modal');
     dom.openProfileBtn = document.getElementById('open-profile-btn');
     dom.closeProfileBtn= document.getElementById('close-profile-btn');
+    dom.pricingGrid    = document.getElementById('pricing-grid');
+    dom.mobilePlanTabs = Array.prototype.slice.call(document.querySelectorAll('[data-plan-tab]'));
+    dom.compareTable   = document.getElementById('compare-table');
+    dom.mobileCmpTabs  = Array.prototype.slice.call(document.querySelectorAll('[data-cmp-col]'));
     dom.caseModal      = document.getElementById('case-modal');
+    dom.caseBody       = document.querySelector('#case-modal .case-body');
     dom.closeCaseBtn   = document.getElementById('close-case-btn');
     dom.caseCat        = document.getElementById('case-modal-cat');
     dom.caseTitle      = document.getElementById('case-modal-title');
@@ -1157,6 +1187,12 @@
 
     dom.indTabs.forEach(function (btn) {
       btn.addEventListener('click', function () { selectIndustry(btn.getAttribute('data-industry')); });
+    });
+    dom.mobilePlanTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () { selectMobilePlan(btn.getAttribute('data-plan-tab'), true); });
+    });
+    dom.mobileCmpTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () { selectMobileCmpCol(btn.getAttribute('data-cmp-col')); });
     });
     if (dom.indBtn) {
       dom.indBtn.addEventListener('click', function (e) {

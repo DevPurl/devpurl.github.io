@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DevPurl Studio v15.0 - styles.css (Deep Ocean Obsidian + Dual 3D Visuals)
+   DevPurl Studio v16.0 - styles.css (Mobile-First Polish + Zero Desktop Regression)
    Merged Theme: Deep Ocean Obsidian (#070B12) + Calm Coastal Mist (#E6ECF1)
    Chart 1: Interactive 3D Isometric Extruded Pie Disc (Hero 3 Pillars)
    Chart 2: Interactive 3D Sculpted Modular Cube Staircase (Why-Us 4 Stages)
@@ -1015,6 +1015,9 @@ html[lang='si'] .brd-pill,
 html[lang='si'] .thumb-btn span,
 html[lang='si'] .chip,
 html[lang='si'] .map-pin,
+html[lang='si'] .m-tab-btn,
+html[lang='si'] .m-tab-title,
+html[lang='si'] .m-tab-price,
 html[lang='si'] .toast {
   font-family: var(--dp-font-sinhala);
   letter-spacing: 0 !important;
@@ -1064,10 +1067,32 @@ html[lang='si'] .brd-pill,
 html[lang='si'] .thumb-btn span,
 html[lang='si'] .chip,
 html[lang='si'] .map-pin,
+html[lang='si'] .m-tab-btn,
+html[lang='si'] .m-tab-title,
+html[lang='si'] .m-tab-price,
 html[lang='si'] .toast { font-size: 0.9rem; line-height: 1.55; }
 html[lang='si'] .trust-item span { font-size: 0.96rem; line-height: 1.6; }
 
-/* Responsive Breakpoints */
+/* Mobile-Only Plan & Compare Switchers (Strictly Hidden on Desktop) */
+.mobile-plan-tabs,
+.mobile-cmp-tabs { display: none; }
+.m-tab-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; min-height: 50px; padding: 7px 6px; border-radius: var(--dp-radius-md);
+  border: 1px solid var(--dp-border); background: var(--dp-surface); color: var(--dp-muted);
+  font-family: var(--dp-font-ui); text-align: center; cursor: pointer;
+  transition: background-color var(--dp-ease), border-color var(--dp-ease), color var(--dp-ease);
+}
+.m-tab-btn:hover { border-color: var(--dp-border-hi); color: var(--dp-ink); }
+.m-tab-btn[aria-selected='true'] {
+  background: var(--dp-cta-bg); border-color: var(--dp-cta-bg); color: var(--dp-cta-tx);
+  box-shadow: var(--dp-shadow-sm);
+}
+.m-tab-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.m-tab-price { font-size: 0.7rem; font-weight: 600; opacity: 0.82; line-height: 1.15; }
+.m-tab-btn.is-rec[aria-selected='false'] { border-color: var(--dp-border-hi); }
+
+/* Responsive Breakpoints (Desktop > 920px 100% Preserved | Mobile <= 768px Overhauled) */
 @media (max-width: 1024px) {
   .pricing-grid { grid-template-columns: 1fr 1fr; }
   .footer-top { grid-template-columns: 1fr 1fr; }
@@ -1082,26 +1107,271 @@ html[lang='si'] .trust-item span { font-size: 0.96rem; line-height: 1.6; }
   .trust-strip { grid-template-columns: 1fr 1fr; }
   .trust-item { border-bottom: 1px solid var(--dp-border); }
 }
-@media (max-width: 680px) {
-  .pricing-grid, .footer-top { grid-template-columns: 1fr; }
-  .planner-row { grid-template-columns: 1fr; gap: 6px; }
-  .planner-dot { display: none; }
-  .header-cta { display: none; }
+
+/* TABLET & MOBILE ZERO-HORIZONTAL-SCROLL ENGINE (<= 768px) */
+@media (max-width: 768px) {
+  /* 1. Hero 1st Chart Tab Bar: 3 equal visible tabs, ZERO hidden horizontal scroll */
+  .arch-tab-bar {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+  .arch-spec-tag { display: none; }
+  .arch-tab {
+    flex-direction: column; justify-content: center; text-align: center;
+    gap: 2px; min-height: 52px; padding: 8px 6px;
+    white-space: normal; line-height: 1.22; font-size: 0.74rem;
+  }
+  .arch-tab:nth-child(3) { border-right: none; }
+
+  /* 2. Comparison Matrix: 2-Column Mobile Selector, ZERO hidden horizontal scroll */
+  .mobile-cmp-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px; margin-bottom: 10px;
+  }
+  .compare-scroll { overflow-x: visible; }
+  .compare-table { min-width: 0; width: 100%; table-layout: auto; }
+  .compare-table th:first-child,
+  .compare-table td:first-child { width: 64%; padding: 11px 12px; font-size: 0.86rem; }
+  .compare-table th:not(:first-child),
+  .compare-table td:not(:first-child) {
+    display: none; width: 36%; padding: 11px 10px; text-align: right; font-size: 0.86rem;
+  }
+  .compare-table[data-active-col='1'] th:nth-child(2),
+  .compare-table[data-active-col='1'] td:nth-child(2),
+  .compare-table[data-active-col='2'] th:nth-child(3),
+  .compare-table[data-active-col='2'] td:nth-child(3),
+  .compare-table[data-active-col='3'] th:nth-child(4),
+  .compare-table[data-active-col='3'] td:nth-child(4) { display: table-cell; }
+  .compare-table tr.cat-row td { width: auto; text-align: left; padding: 10px 12px; font-size: 0.74rem; }
+  .compare-table tfoot,
+  .compare-table tfoot tr { display: block; width: 100%; }
+  .compare-table tfoot td:first-child { display: none !important; }
+  .compare-table[data-active-col='1'] tfoot td:nth-child(2),
+  .compare-table[data-active-col='2'] tfoot td:nth-child(3),
+  .compare-table[data-active-col='3'] tfoot td:nth-child(4) {
+    display: block; width: 100%; padding: 12px; text-align: center;
+  }
 }
+
+/* MOBILE COMPACT RHYTHM, PLAN SWITCHER & CLEAN FOOTER (<= 680px) */
+@media (max-width: 680px) {
+  .header-cta { display: none; }
+  .container { padding: 0 14px; }
+  .section { padding: 42px 0; }
+  .hero-section { padding: 20px 0 36px; }
+  .hero-meta-bar { padding-bottom: 10px; margin-bottom: 16px; }
+  .hero-tag { font-size: 0.76rem; }
+  .hero-clock { display: none; }
+  .hero-headline-grid { gap: 14px; margin-bottom: 22px; }
+  .hero-title-col h1 { font-size: clamp(1.86rem, 7.6vw, 2.38rem); line-height: 1.09; }
+  .hero-lead-col { gap: 14px; }
+  .hero-sub { font-size: 0.94rem; line-height: 1.56; }
+  .hero-cta-row { gap: 8px; }
+  .hero-cta-row .btn { width: 100%; min-height: 44px; font-size: 0.84rem; }
+
+  /* Reclaim nested card padding & show Hero 3D Pie directly beneath its 3 tabs */
+  .ic-frame { padding: 8px; border-radius: 12px; }
+  .ic-cross { display: none; }
+  .hero-blueprint-frame { margin-bottom: 14px; }
+  .arch-body { padding: 14px; gap: 16px; }
+  .arch-diagram-col { order: -1; }
+  .arch-spec-col { gap: 10px; }
+  .arch-spec-col h2 { font-size: 1.38rem; }
+  .arch-desc { font-size: 0.9rem; line-height: 1.54; }
+  .arch-points { gap: 7px; }
+  .arch-points li { font-size: 0.88rem; }
+  .arch-actions { gap: 8px; }
+  .arch-actions .btn { flex: 1 1 auto; min-height: 40px; padding: 0 14px; font-size: 0.78rem; }
+  .prism-stage { aspect-ratio: auto; padding: 6px 6px 10px; }
+  .prism-svg.pie-svg { max-height: 196px; width: 100%; height: auto; }
+  .prism-pills-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 4px 4px 2px; }
+  .prism-pill { position: static; padding: 5px 10px; font-size: 0.74rem; }
+
+  /* Compact 2x2 KPI Strip (never 4 tall stacked boxes) */
+  .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-item { padding: 12px 13px; gap: 2px; }
+  .trust-item:nth-child(2n) { border-right: none; }
+  .trust-item:nth-child(n+3) { border-bottom: none; }
+  .trust-item strong { font-size: 1.12rem; }
+  .trust-item span { font-size: 0.8rem; line-height: 1.35; }
+
+  /* Compact Works, Bento, 2x2 Industry Bar & Mobile-Sized Marquee */
+  .section-head-split { gap: 10px; margin-bottom: 22px; }
+  .section-head-split h2 { font-size: clamp(1.52rem, 6.2vw, 1.98rem); }
+  .section-sub { font-size: 0.92rem; line-height: 1.52; }
+  .bento-2 { gap: 14px; margin-bottom: 18px; }
+  .bento-visual { padding: 12px 12px 0; }
+  .bw-cover-strip { height: 78px; }
+  .bw-rows { padding: 9px 10px 11px; gap: 6px; }
+  .bento-body { padding: 14px 16px 16px; gap: 7px; }
+  .bento-body h3 { font-size: 1.15rem; }
+  .bento-body p { font-size: 0.88rem; line-height: 1.5; }
+
+  .industry-bar { margin-bottom: 28px; }
+  .ind-top { padding: 16px; gap: 14px; }
+  .ind-top h3 { font-size: 1.25rem; }
+  .ind-desc { font-size: 0.89rem; line-height: 1.52; }
+  .ind-meta-box { width: 100%; padding: 12px; gap: 12px 16px; justify-content: space-between; }
+  .ind-meta-box .btn { width: 100%; }
+  .ind-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ind-tab { min-height: 42px; padding: 6px 8px; font-size: 0.74rem; line-height: 1.25; }
+  .ind-tab:nth-child(2n) { border-right: none; }
+  .ind-tab:nth-child(n+3) { border-bottom: none; }
+
+  .ribbon-head { margin-bottom: 10px; gap: 10px; }
+  .ribbon-head h3 { font-size: 1.16rem; }
+  .muted { font-size: 0.86rem; }
+  .marquee-viewport {
+    padding: 6px 0 14px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
+  }
+  .marquee-set { gap: 12px; padding-right: 12px; }
+  .m-card { width: 268px; }
+  .m-top-rule { padding: 8px 12px; }
+  .m-foot { flex-direction: column; align-items: flex-start; padding: 12px 14px; gap: 10px; }
+  .m-copy h3 { font-size: 0.98rem; margin-bottom: 3px; }
+  .m-copy p { font-size: 0.84rem; line-height: 1.44; }
+  .m-open-btn { width: 100%; justify-content: center; min-height: 36px; }
+
+  /* Compact Why-Us Cube Staircase + 6 Guarantees + 48h Timeline */
+  .obs-split { gap: 24px; }
+  .obs-left { gap: 12px; }
+  .obs-left h2 { font-size: clamp(1.56rem, 6.4vw, 2.02rem); }
+  .obs-lead { font-size: 0.92rem; line-height: 1.54; }
+  .growth-visual { padding: 8px 8px 2px; }
+  .growth-svg { max-height: 188px; }
+  .g-pill { min-height: 38px; font-size: 0.74rem; }
+  .g-pill:nth-child(2n) { border-right: none; }
+  .g-pill:nth-child(n+3) { border-bottom: none; }
+  .growth-readout { padding: 13px 14px; gap: 4px; }
+  .growth-readout strong { font-size: 0.94rem; }
+  .growth-readout p { font-size: 0.86rem; line-height: 1.48; }
+  .proof-item summary { padding: 13px 10px; gap: 10px; }
+  .proof-title { font-size: 0.96rem; }
+  .proof-item p { padding: 0 12px 14px 32px; font-size: 0.88rem; line-height: 1.52; }
+
+  .planner-head { margin-bottom: 14px; }
+  .planner-head h2 { font-size: clamp(1.48rem, 6vw, 1.88rem); }
+  .planner-row { grid-template-columns: 1fr; gap: 3px; padding: 11px 4px; }
+  .planner-dot { display: none; }
+  .planner-day { font-size: 0.76rem; color: var(--dp-accent-hi); }
+  .planner-detail strong { font-size: 0.94rem; }
+  .planner-detail span { font-size: 0.86rem; line-height: 1.46; }
+  .section-rule { margin: 34px 0 30px; }
+
+  /* Pricing Mobile 3-Plan Switcher (cuts ~1,150px of tedious vertical scroll!) */
+  .mobile-plan-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px; margin-bottom: 14px;
+  }
+  .pricing-grid { grid-template-columns: 1fr; gap: 0; }
+  .pricing-grid .plan-card { display: none; padding: 20px 18px; gap: 11px; }
+  .pricing-grid[data-active-plan='quick']  .plan-card[data-plan-card='quick'],
+  .pricing-grid[data-active-plan='order']  .plan-card[data-plan-card='order'],
+  .pricing-grid[data-active-plan='custom'] .plan-card[data-plan-card='custom'] { display: flex; }
+  .plan-tagline { min-height: auto; font-size: 0.88rem; }
+  .plan-num { font-size: 2.18rem; }
+  .plan-list { gap: 7px; }
+  .plan-list li { font-size: 0.88rem; }
+
+  .compare-block { margin-top: 40px; }
+  .compare-head { margin-bottom: 14px; }
+  .compare-head h2 { font-size: clamp(1.44rem, 5.8vw, 1.84rem); }
+  .faq-block { margin-top: 38px; }
+  .faq-grid { gap: 10px; margin-top: 12px; }
+  .faq-item { padding: 14px 15px; }
+  .faq-item summary { font-size: 0.94rem; }
+  .faq-item p { font-size: 0.88rem; line-height: 1.52; }
+
+  .contact-card { padding: 20px 16px; gap: 18px; }
+  .contact-left h2 { font-size: clamp(1.48rem, 6vw, 1.92rem); margin: 6px 0 8px; }
+  .contact-note { font-size: 0.86rem; }
+
+  /* Compact 2-Column Mobile Footer + Full Unclipped DEVPURL Wordmark */
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px; padding: 32px 14px 24px;
+  }
+  .footer-brand-col { grid-column: 1 / -1; }
+  .footer-desc { margin-top: 8px; font-size: 0.88rem; }
+  .footer-col { gap: 8px; }
+  .footer-col a, .foot-link-btn { font-size: 0.88rem; }
+  .footer-col:last-child {
+    grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center;
+    gap: 8px 18px; padding-top: 14px; border-top: 1px solid var(--dp-border);
+  }
+  .footer-col:last-child strong { width: 100%; margin-bottom: 2px; }
+  .footer-meta-bar { padding: 14px 0; }
+  .footer-bottom-inner { font-size: 0.78rem; gap: 6px; }
+  .footer-giant-wrap { padding: 6px 0 16px; }
+  .footer-giant-word {
+    font-size: clamp(2.8rem, 16.2vw, 4.6rem);
+    line-height: 0.96; transform: none; letter-spacing: 0.04em;
+  }
+}
+
+/* NARROW PHONE PRECISION POLISH (<= 540px: 320px-430px PHONES) */
 @media (max-width: 540px) {
-  .prism-stage { aspect-ratio: auto; padding-bottom: 12px; }
-  .prism-pills-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px 12px 2px; }
-  .prism-pill { position: static; }
+  :root, html[data-theme='dark'], html[data-theme='light'] { --dp-header-h: 58px; }
+  .chrome-inner { padding: 0 10px; gap: 6px; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 20px; height: 20px; }
+  .brand-name { font-size: 0.88rem; letter-spacing: 0.10em; }
+  .header-controls { gap: 5px; }
+  .seg-toggle { min-height: 32px; padding: 0 8px; gap: 4px; font-size: 0.72rem; }
+  .mobile-menu-btn { min-height: 32px; padding: 0 10px; font-size: 0.72rem; }
+
+  /* Single-line Bento Card Header */
+  .bw-head { padding: 9px 11px; gap: 6px; font-size: 0.8rem; }
+  .bw-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bw-badge { white-space: nowrap; flex-shrink: 0; font-size: 0.66rem; padding: 2px 7px; }
+  .bw-row { font-size: 0.82rem; padding: 6px 8px; }
+
+  /* Demo Modals: Full-Width Clean Grid (Fixes Cramped Cafe Items & Map Pin Overlaps!) */
+  .case-modal { padding: 6px; }
+  .case-shell { max-height: 94vh; max-height: 94dvh; border-radius: 12px; }
+  .case-top { padding: 12px 14px; gap: 10px; }
+  .case-top h2 { font-size: 1.18rem; }
+  .case-close { min-height: 34px; padding: 0 12px; font-size: 0.74rem; white-space: nowrap; }
+  .case-body { padding: 12px; }
+
+  .wb-store { padding: 12px; gap: 10px; }
+  .wb-item {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr);
+    gap: 6px 10px; padding: 10px; align-items: start;
+  }
+  .wb-thumb { width: 52px; height: 52px; grid-row: 1 / 3; }
+  .wb-item-info { grid-column: 2; gap: 2px; }
+  .wb-item-name { font-size: 0.92rem; line-height: 1.26; }
+  .wb-item-sub { font-size: 0.8rem; line-height: 1.3; }
+  .qty-ctrl { grid-column: 2; justify-self: start; gap: 8px; margin-top: 2px; }
+  .qty-btn { width: 32px; height: 32px; }
   .wb-fields, .map-actions, .contact-sub-row { grid-template-columns: 1fr; }
-  .m-foot { flex-direction: column; align-items: flex-start; }
-  .m-open-btn { width: 100%; justify-content: center; }
-  .lens-orb { border-radius: var(--dp-radius-lg); min-height: auto; padding: 28px 20px; }
+  .phone-chat { padding: 12px; min-height: 185px; }
+  .phone-actions { padding: 12px; }
+
+  .brd-map-card { padding: 12px; gap: 10px; }
+  .brd-thumbs { padding: 10px 12px; gap: 6px; }
+  .brd-details { padding: 12px 14px 14px; gap: 10px; }
+  .map-canvas { aspect-ratio: 4 / 3; }
+  .map-pin { padding: 4px 8px; font-size: 0.72rem; gap: 4px; }
+  .pin-home { left: 48%; top: 58%; }
+  .pin-nsbm { left: 77%; top: 24%; }
+  .pin-junc { left: 32%; top: 82%; }
+  .pin-town { left: 22%; top: 26%; }
+
+  /* Profile Lens Modal Safe Mobile Spacing */
+  .lens-modal { padding: 64px 14px 20px; overflow-y: auto; }
+  .lens-close { top: 14px; right: 14px; min-height: 36px; padding: 0 14px; font-size: 0.76rem; }
+  .lens-orb { border-radius: var(--dp-radius-lg); min-height: auto; padding: 24px 18px; }
   .lens-ring-outer, .lens-ring-inner { display: none; }
-  .arch-spec-tag, .hero-clock { display: none; }
-  .trust-strip, .ind-tabs { grid-template-columns: 1fr; }
-  .trust-item, .ind-tab { border-right: none; }
-  .seg-toggle { padding: 0 10px; font-size: 0.76rem; }
-  .back-to-top { right: 14px; bottom: 16px; width: 38px; height: 38px; }
+
+  .back-to-top {
+    right: 12px; bottom: 14px; width: 36px; height: 36px; font-size: 0.95rem;
+    background: var(--dp-header-bg);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

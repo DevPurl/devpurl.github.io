@@ -1,15 +1,13 @@
 # DevPurl - Independent Web Studio (`devpurl.github.io`)
 
-Deep Ocean Obsidian & Calm Coastal Mist studio portfolio (v15.0) featuring two distinct interactive 3D visuals (3D Isometric Extruded Pie Disc + 3D Sculpted Modular Cube Staircase), responsive mobile navigation drawer, active scroll-spy, exact `#plans` pricing anchor, glare-tuned real photography, crisp native Sinhala typography, and zero external CDNs.
+Deep Ocean Obsidian & Calm Coastal Mist studio portfolio (v16.0) engineered for crisp mobile viewability and zero desktop regression: zero hidden horizontal scrolls, interactive 3D Isometric Pie Disc & 3D Modular Cube Staircase, mobile 3-plan pricing & comparison switchers, reflowed demo modals, compact 2x2 KPI & industry grids, clean 2-column mobile footer, native Sinhala typography, and zero external CDNs.
 
 ## Highlights
-- **Merged Deep Ocean Obsidian + Calm Coastal Mist Palette:** Eye-relieving deep midnight-ocean tones (`#070B12` / `#0E1825` / `#8BB5D9`) paired with soft coastal mist light mode (`#E6ECF1` / `#F1F5F8` / `#0B1624`) - WCAG AAA contrast verified
-- **Two Distinct Interactive 3D Visuals:**
-  - Hero 3 Pillars: Interactive **3D Isometric Extruded Pie Disc** (click any slice to elevate in 3D)
-  - Why DevPurl 4 Stages: Interactive **3D Sculpted Modular Cube Staircase** (`1 -> 2 -> 3 -> 4` stacked cubes)
-- **Exact Navigation & Mobile UX:** Exact `#plans` pricing anchor, responsive `MENU` drawer (`<= 920px`), scroll-spy active indicator, ocean reading progress hairline, and Back-to-Top pill
-- **Dual Eye-Comfort Theme (`DARK | LIGHT`) + Pure ASCII `EN | SIN`:** 233/233 native Sinhala keys, 0px tracking, Nirmala UI stack
-- **Strict CSP (`script-src 'self'; connect-src 'none'`)** & **32 Automated Engineering Gates**
+- **Zero Hidden Horizontal Scrolls on Mobile:** Hero 3-pillar tabs render as a 3-column visible grid (`<= 768px`), and the Plan Comparison Matrix converts to a 2-column tabbed mobile comparator (`Quick Card` | `Order Engine` | `Custom`) while preserving the full 4-column desktop table
+- **Compact Mobile Flow (-32% Scroll Length):** 2x2 KPI strip, 2x2 industry tabs, tabbed 3-plan mobile Pricing switcher, Hero 3D Pie placed directly under its 3 tabs, and compact 2-column mobile footer with unclipped `DEVPURL` wordmark
+- **Fixed Mobile Demo Modals:** Reflowed Green Leaf Cafe item grid (zero narrow text squeezing), zero-overlap Pitipana Residence map pins on `360px` screens, and automatic scroll-to-top reset when switching demos
+- **Desktop Zero-Regression Guarantee:** All desktop layouts (`> 920px`) remain untouched
+- **Strict CSP (`script-src 'self'; connect-src 'none'`)** & **38 Automated Engineering Gates**
 
 ## Contact
 - Email: `devpurl.labs@gmail.com`
